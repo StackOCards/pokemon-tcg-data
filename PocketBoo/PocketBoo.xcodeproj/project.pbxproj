@@ -1,0 +1,564 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		464BB3D23245E173E50894E1 /* PocketBooWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 404637CDA9EEF2B488344564 /* PocketBooWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C1FCEC4516DF7BAED146692A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2943234E76930D102E06E20A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 23D0722F221B3A6952B6720D;
+			remoteInfo = PocketBooWidgetExtension;
+		};
+		9130496174F91CB821610EF5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2943234E76930D102E06E20A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 34B7BF3E4BA41655ED5202EC;
+			remoteInfo = PocketBoo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E014FF8E2D93B0DEB396C8B7 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				464BB3D23245E173E50894E1 /* PocketBooWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		5C712086B2C5D4DC1009389F /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		9DAC3CE83E21FEDBF9BED4A4 /* Secrets.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.example.xcconfig; sourceTree = "<group>"; };
+		4C573BC9981DE2720411B3C7 /* App-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = App-Info.plist; sourceTree = "<group>"; };
+		E7CD8049A33076914248FA49 /* Widget-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Widget-Info.plist; sourceTree = "<group>"; };
+		7DEA7392D4AFDFA28F3761F8 /* PocketBoo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PocketBoo.entitlements; sourceTree = "<group>"; };
+		432D49611B1E471472F482A4 /* PocketBooWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PocketBooWidget.entitlements; sourceTree = "<group>"; };
+		EB6E4130F6D2ECA6BC2E8200 /* PocketBoo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PocketBoo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		404637CDA9EEF2B488344564 /* PocketBooWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PocketBooWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4549A1496580F37FF7C7AE93 /* PocketBooTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PocketBooTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		6BA4DBB63BF9CCD06F71C6CA /* PocketBoo */ = {isa = PBXFileSystemSynchronizedRootGroup; path = PocketBoo; sourceTree = "<group>"; };
+		31AE85A65DAD2D400D7F2E47 /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = "<group>"; };
+		8884767E45C029EA2945861B /* PocketBooWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; path = PocketBooWidget; sourceTree = "<group>"; };
+		080D9D7424A1B000CAC53AC6 /* PocketBooTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = PocketBooTests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F018D547F3722336DB98F1A7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4A388BF88255F5771A9AB8B8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B13B3CC74BC661EC4F2141FC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		452BEEB7C0EE71C95E14F3BE = {
+			isa = PBXGroup;
+			children = (
+				6BA4DBB63BF9CCD06F71C6CA /* PocketBoo */,
+				31AE85A65DAD2D400D7F2E47 /* Shared */,
+				8884767E45C029EA2945861B /* PocketBooWidget */,
+				080D9D7424A1B000CAC53AC6 /* PocketBooTests */,
+				1577B448C357B608E002F7FD /* Config */,
+				0D890858C9BE8A876CB42275 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1577B448C357B608E002F7FD /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				5C712086B2C5D4DC1009389F /* Base.xcconfig */,
+				9DAC3CE83E21FEDBF9BED4A4 /* Secrets.example.xcconfig */,
+				4C573BC9981DE2720411B3C7 /* App-Info.plist */,
+				E7CD8049A33076914248FA49 /* Widget-Info.plist */,
+				7DEA7392D4AFDFA28F3761F8 /* PocketBoo.entitlements */,
+				432D49611B1E471472F482A4 /* PocketBooWidget.entitlements */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		0D890858C9BE8A876CB42275 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EB6E4130F6D2ECA6BC2E8200 /* PocketBoo.app */,
+				404637CDA9EEF2B488344564 /* PocketBooWidgetExtension.appex */,
+				4549A1496580F37FF7C7AE93 /* PocketBooTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		34B7BF3E4BA41655ED5202EC /* PocketBoo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C9612EEF531C39D2441892D6 /* Build configuration list for PBXNativeTarget "PocketBoo" */;
+			buildPhases = (
+				603E6F0A5FAD3C4AC7658322 /* Sources */,
+				F018D547F3722336DB98F1A7 /* Frameworks */,
+				17C673B52B8A049A49286DF5 /* Resources */,
+				E014FF8E2D93B0DEB396C8B7 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DCFDCAFCA07BA082FA288EAD /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				6BA4DBB63BF9CCD06F71C6CA /* PocketBoo */,
+				31AE85A65DAD2D400D7F2E47 /* Shared */,
+			);
+			name = PocketBoo;
+			packageProductDependencies = (
+			);
+			productName = PocketBoo;
+			productReference = EB6E4130F6D2ECA6BC2E8200;
+			productType = "com.apple.product-type.application";
+		};
+		23D0722F221B3A6952B6720D /* PocketBooWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5FD93D5129128307871F3827 /* Build configuration list for PBXNativeTarget "PocketBooWidgetExtension" */;
+			buildPhases = (
+				3DE012843593FA2D5545E6B4 /* Sources */,
+				4A388BF88255F5771A9AB8B8 /* Frameworks */,
+				BC65998BD3F0A83C2DDC347F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+
+			);
+			fileSystemSynchronizedGroups = (
+				8884767E45C029EA2945861B /* PocketBooWidget */,
+				31AE85A65DAD2D400D7F2E47 /* Shared */,
+			);
+			name = PocketBooWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = PocketBooWidgetExtension;
+			productReference = 404637CDA9EEF2B488344564;
+			productType = "com.apple.product-type.app-extension";
+		};
+		97D4F68A09CD7C4F6F0DC97A /* PocketBooTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2EE417A13786A5368168F4C4 /* Build configuration list for PBXNativeTarget "PocketBooTests" */;
+			buildPhases = (
+				8239D6DF568ECB5D3B9C4219 /* Sources */,
+				B13B3CC74BC661EC4F2141FC /* Frameworks */,
+				34CA37BDF82B9042A6EFD84B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				498B4A947EF3EDDD1C3A4084 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				080D9D7424A1B000CAC53AC6 /* PocketBooTests */,
+			);
+			name = PocketBooTests;
+			packageProductDependencies = (
+			);
+			productName = PocketBooTests;
+			productReference = 4549A1496580F37FF7C7AE93;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2943234E76930D102E06E20A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					34B7BF3E4BA41655ED5202EC = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					23D0722F221B3A6952B6720D = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					97D4F68A09CD7C4F6F0DC97A = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 34B7BF3E4BA41655ED5202EC;
+					};
+				};
+			};
+			buildConfigurationList = 73EA7DC96CA94264EB0387AA /* Build configuration list for PBXProject "PocketBoo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 452BEEB7C0EE71C95E14F3BE;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0D890858C9BE8A876CB42275 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				34B7BF3E4BA41655ED5202EC /* PocketBoo */,
+				23D0722F221B3A6952B6720D /* PocketBooWidgetExtension */,
+				97D4F68A09CD7C4F6F0DC97A /* PocketBooTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		17C673B52B8A049A49286DF5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC65998BD3F0A83C2DDC347F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		34CA37BDF82B9042A6EFD84B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		603E6F0A5FAD3C4AC7658322 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3DE012843593FA2D5545E6B4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8239D6DF568ECB5D3B9C4219 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DCFDCAFCA07BA082FA288EAD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 23D0722F221B3A6952B6720D /* PocketBooWidgetExtension */;
+			targetProxy = C1FCEC4516DF7BAED146692A /* PBXContainerItemProxy */;
+		};
+		498B4A947EF3EDDD1C3A4084 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 34B7BF3E4BA41655ED5202EC /* PocketBoo */;
+			targetProxy = 9130496174F91CB821610EF5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4A422EA2415E3049C8CD3C70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5C712086B2C5D4DC1009389F /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = "5.0";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E636278018F1D938E7C624BE /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5C712086B2C5D4DC1009389F /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = "5.0";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		6572F461F33A65BA5B9F6124 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Config/PocketBoo.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = PocketBoo;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = "0.1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETBOO_BUNDLE_PREFIX).pocketboo";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = "5.0";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A68303D59CA53E98348AE0C2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Config/PocketBoo.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = PocketBoo;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = "0.1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETBOO_BUNDLE_PREFIX).pocketboo";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = "5.0";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		17C724A019F7B853D3DDFF2C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/PocketBooWidget.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Widget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = PocketBoo;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "0.1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETBOO_BUNDLE_PREFIX).pocketboo.widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = "5.0";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		94870D6140F23431C11EB9BE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/PocketBooWidget.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Widget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = PocketBoo;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "0.1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETBOO_BUNDLE_PREFIX).pocketboo.widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = "5.0";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		3C2EE1BA0713D23277CD3193 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = "0.1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETBOO_BUNDLE_PREFIX).pocketboo.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = "5.0";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PocketBoo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PocketBoo";
+			};
+			name = Debug;
+		};
+		493BE3D8E53164BEC5C16624 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = "0.1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETBOO_BUNDLE_PREFIX).pocketboo.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = "5.0";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PocketBoo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PocketBoo";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		73EA7DC96CA94264EB0387AA /* Build configuration list for PBXProject "PocketBoo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4A422EA2415E3049C8CD3C70 /* Debug */,
+				E636278018F1D938E7C624BE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C9612EEF531C39D2441892D6 /* Build configuration list for PBXNativeTarget "PocketBoo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6572F461F33A65BA5B9F6124 /* Debug */,
+				A68303D59CA53E98348AE0C2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5FD93D5129128307871F3827 /* Build configuration list for PBXNativeTarget "PocketBooWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				17C724A019F7B853D3DDFF2C /* Debug */,
+				94870D6140F23431C11EB9BE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2EE417A13786A5368168F4C4 /* Build configuration list for PBXNativeTarget "PocketBooTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3C2EE1BA0713D23277CD3193 /* Debug */,
+				493BE3D8E53164BEC5C16624 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2943234E76930D102E06E20A /* Project object */;
+}

@@ -1,0 +1,19 @@
+# Secrets — never commit
+Config/Secrets.xcconfig
+supabase/.env
+supabase/.env.*
+!supabase/.env.example
+supabase/.temp/
+supabase/.branches/
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+.swiftpm/
+
+# macOS
+.DS_Store

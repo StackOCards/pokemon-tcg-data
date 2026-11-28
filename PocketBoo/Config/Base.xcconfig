@@ -1,0 +1,19 @@
+// PocketBoo shared build settings.
+// Edit these two values to match your Apple Developer account, then build.
+
+// Reverse-DNS prefix you own. Bundle IDs become <prefix>.pocketboo(.widget)
+POCKETBOO_BUNDLE_PREFIX = com.example
+
+// Your 10-character Team ID (Xcode > Settings > Accounts). Leave empty to pick in Xcode.
+DEVELOPMENT_TEAM =
+
+// App Group shared by the app and the widget. Must be registered for your team
+// (Xcode does this automatically with "Automatically manage signing").
+POCKETBOO_APP_GROUP = group.$(POCKETBOO_BUNDLE_PREFIX).pocketboo
+
+// Supabase (live mode). Put real values in Config/Secrets.xcconfig (git-ignored),
+// copied from Config/Secrets.example.xcconfig. Empty = demo mode only.
+SUPABASE_HOST =
+SUPABASE_ANON_KEY =
+
+#include? "Secrets.xcconfig"

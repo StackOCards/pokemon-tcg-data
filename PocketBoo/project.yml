@@ -1,0 +1,76 @@
+# Fallback project spec for XcodeGen (https://github.com/yonaskolb/XcodeGen).
+# PocketBoo.xcodeproj is committed and is the primary project. If it ever
+# gets into a bad state, regenerate it with:
+#   brew install xcodegen && xcodegen generate
+name: PocketBoo
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+targets:
+  PocketBoo:
+    type: application
+    platform: iOS
+    sources:
+      - PocketBoo
+      - Shared
+    dependencies:
+      - target: PocketBooWidgetExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(POCKETBOO_BUNDLE_PREFIX).pocketboo
+        INFOPLIST_FILE: Config/App-Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: Config/PocketBoo.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_CFBundleDisplayName: PocketBoo
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1"
+  PocketBooWidgetExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - PocketBooWidget
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(POCKETBOO_BUNDLE_PREFIX).pocketboo.widget
+        INFOPLIST_FILE: Config/Widget-Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: Config/PocketBooWidget.entitlements
+        INFOPLIST_KEY_CFBundleDisplayName: PocketBoo
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1"
+  PocketBooTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - PocketBooTests
+    dependencies:
+      - target: PocketBoo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(POCKETBOO_BUNDLE_PREFIX).pocketboo.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  PocketBoo:
+    build:
+      targets:
+        PocketBoo: all
+        PocketBooWidgetExtension: all
+    test:
+      targets:
+        - PocketBooTests
