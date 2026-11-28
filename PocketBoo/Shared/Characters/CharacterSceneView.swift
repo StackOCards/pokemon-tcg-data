@@ -66,26 +66,35 @@ struct CharacterSceneView: View {
             decor("moon", px: px).position(x: w * 0.16, y: h * 0.2)
             decor("star", px: px).position(x: w * 0.3, y: h * 0.1)
             decor("star", px: px).position(x: w * 0.86, y: h * 0.32)
-            decor("star", px: px * 0.7).position(x: w * 0.08, y: h * 0.48)
+            decor("lily_small", px: px).position(x: w * 0.1, y: h * 0.84)
+            decor("peony_small", px: px).position(x: w * 0.9, y: h * 0.84)
         case .awake:
             decor("sun", px: px).position(x: w * 0.84, y: h * 0.18)
             decor("cloud", px: px).position(x: w * 0.15, y: h * 0.16)
+            decor("peony", px: px).position(x: w * 0.11, y: h * 0.8)
+            decor("lily", px: px).position(x: w * 0.89, y: h * 0.8)
         case .exercising:
             decor("cloud", px: px).position(x: w * 0.82, y: h * 0.14)
-            decor("sprig", px: px).position(x: w * 0.1, y: h * 0.8)
-            decor("sprig", px: px).position(x: w * 0.9, y: h * 0.78)
+            decor("peony_small", px: px).position(x: w * 0.1, y: h * 0.84)
+            decor("lily_small", px: px).position(x: w * 0.9, y: h * 0.84)
         case .recovering:
-            decor("plant", px: px).position(x: w * 0.1, y: h * 0.74)
-            decor("leaf", px: px).position(x: w * 0.88, y: h * 0.22)
+            decor("lily_stem", px: px).position(x: w * 0.1, y: h * 0.76)
+            decor("peony", px: px).position(x: w * 0.89, y: h * 0.8)
+            decor("leaf", px: px).position(x: w * 0.86, y: h * 0.22)
         case .stressed:
             decor("cloud", px: px).position(x: w * 0.14, y: h * 0.16)
             decor("cloud", px: px * 0.8).position(x: w * 0.88, y: h * 0.26)
+            decor("peony_small", px: px).position(x: w * 0.1, y: h * 0.84)
+            decor("lily_small", px: px).position(x: w * 0.9, y: h * 0.84)
         case .unknown:
             decor("star", px: px * 0.8).position(x: w * 0.12, y: h * 0.2)
             decor("star", px: px * 0.8).position(x: w * 0.9, y: h * 0.6)
+            decor("lily_small", px: px).position(x: w * 0.1, y: h * 0.84)
         case .idle:
             decor("heart", px: px).position(x: w * 0.13, y: h * 0.18)
             decor("star", px: px).position(x: w * 0.88, y: h * 0.24)
+            decor("peony", px: px).position(x: w * 0.11, y: h * 0.8)
+            decor("lily", px: px).position(x: w * 0.89, y: h * 0.8)
         }
     }
 

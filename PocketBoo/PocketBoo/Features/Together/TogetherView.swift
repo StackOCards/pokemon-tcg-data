@@ -83,9 +83,19 @@ struct SharedRoomView: View {
                 PixelDecorationView(name: isNight ? "window_night" : "window_day")
                     .frame(width: w * 0.2)
                     .position(x: w * 0.5, y: h * 0.2)
-                PixelDecorationView(name: "plant")
-                    .frame(width: w * 0.09)
-                    .position(x: w * 0.07, y: h * 0.66)
+                // Peonies & lilies: the room's signature bouquet and a little garden.
+                PixelDecorationView(name: "bouquet")
+                    .frame(width: w * 0.13)
+                    .position(x: w * 0.09, y: h * 0.62)
+                PixelDecorationView(name: "lily_stem")
+                    .frame(width: w * 0.07)
+                    .position(x: w * 0.93, y: h * 0.7)
+                PixelDecorationView(name: "peony_small")
+                    .frame(width: w * 0.06)
+                    .position(x: w * 0.85, y: h * 0.9)
+                PixelDecorationView(name: "peony_small")
+                    .frame(width: w * 0.05)
+                    .position(x: w * 0.16, y: h * 0.92)
 
                 CharacterSceneView(identity: me, pose: myPose, showsDecorations: false, showsBackground: false, spriteFraction: 1)
                     .frame(width: spriteSide, height: spriteSide)
@@ -129,7 +139,7 @@ private struct HeartBurst: View {
                 PixelDecorationView(name: "heart")
                     .frame(width: 18 + CGFloat(i % 3) * 6)
                     .position(x: animate ? geo.size.width * 0.73 : geo.size.width * 0.27,
-                              y: geo.size.height * (0.55 - Double(i) * 0.05) - (animate ? 40 : 0))
+                              y: geo.size.height * (CGFloat(0.55) - CGFloat(i) * CGFloat(0.05)) - (animate ? CGFloat(40) : CGFloat(0)))
                     .opacity(animate ? 0 : (trigger == 0 ? 0 : 1))
                     .animation(.easeOut(duration: 1.1).delay(Double(i) * 0.08), value: animate)
             }

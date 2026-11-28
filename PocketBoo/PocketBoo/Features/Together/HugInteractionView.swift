@@ -5,6 +5,10 @@ import SwiftUI
 struct HugInteractionView: View {
     let send: () async -> Bool
 
+    init(send: @escaping () async -> Bool) {
+        self.send = send
+    }
+
     @State private var isSending = false
     @State private var sentAt: Date?
     @State private var haptic = 0

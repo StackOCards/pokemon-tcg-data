@@ -31,7 +31,8 @@ The first job of the next session (on a Mac) is: open the project, build, fix an
 - Tapping opens the app (`pocketboo://home`). Reads only a sanitized App Group snapshot.
 
 ### Characters
-- Six original species (Bun, Bloop, Mochi, Boo, Pip, Sprout) × 7 poses (idle, awake, sleeping, exercising, recovering, stressed, unknown) × 7 color variants, generated from one script so proportions never drift between poses.
+- Six original species (Bun, Bloop, Mochi, Boo, Pip, Sprout) × 7 poses (idle, awake, sleeping, exercising, recovering, stressed, unknown) × 9 color variants, generated from one script so proportions never drift between poses.
+- Peonies & lilies as the signature visual identity: generated flower art (peony, lily, buds, stems, bouquet), flower beds in every scene, idle pose holds a peony, peony-print blankets, bouquet in the Together room, peony wordmark (`BrandMark`) in app + widgets, Peony/Lily creature colors, flowers on the app icon. See docs/BRAND.md.
 - PNG export in the requested `Assets/Characters/<Species>/<id>_<pose>.png` layout under `Art/`, plus contact sheets and the app icon.
 
 ### Backend (Supabase)

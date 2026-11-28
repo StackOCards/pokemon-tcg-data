@@ -30,9 +30,7 @@ private struct SmallPartnerWidget: View {
     var body: some View {
         VStack(spacing: 2) {
             HStack {
-                Text(Brand.wordmark)
-                    .font(Typography.micro)
-                    .foregroundStyle(StatusTheme.tint(for: presentation.themePose))
+                BrandMark(tint: StatusTheme.tint(for: presentation.themePose))
                 Spacer(minLength: 0)
                 if entry.isSimulated { SimulatedPill() }
             }
@@ -68,9 +66,7 @@ private struct MediumPartnerWidget: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text(Brand.wordmark)
-                        .font(Typography.micro)
-                        .foregroundStyle(StatusTheme.tint(for: presentation.themePose))
+                    BrandMark(tint: StatusTheme.tint(for: presentation.themePose))
                     Spacer(minLength: 4)
                     if entry.isSimulated {
                         SimulatedPill()

@@ -32,7 +32,10 @@ final class AppModel {
     private let live: LiveDataSource?
     private let notifications = NotificationService()
     private let defaults: UserDefaults
-    private var dataSource: PocketBooDataSource { mode == .live ? (live ?? demo) : demo }
+    private var dataSource: PocketBooDataSource {
+        if mode == .live, let live { return live }
+        return demo
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults

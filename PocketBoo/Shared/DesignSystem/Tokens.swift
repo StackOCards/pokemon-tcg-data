@@ -38,3 +38,22 @@ enum Brand {
     static let name = "PocketBoo"
     static let wordmark = "PocketBoo ♡"
 }
+
+/// Wordmark with the signature pixel peony. Used in widgets and the app header.
+struct BrandMark: View {
+    var tint: Color = PocketBooColors.accent
+    var font: Font = Typography.micro
+    var flowerSize: CGFloat = 12
+
+    var body: some View {
+        HStack(spacing: 3) {
+            PixelDecorationView(name: "peony_bloom")
+                .frame(width: flowerSize, height: flowerSize)
+            Text(Brand.name)
+                .font(font)
+                .foregroundStyle(tint)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Brand.name)
+    }
+}

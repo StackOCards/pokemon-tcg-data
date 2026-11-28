@@ -49,6 +49,8 @@ VARIANTS = {
     "mint":    ("CFF0DC", "A3DABB", "F1FBF5", "3F6650", "Mint"),
     "sky":     ("CDE5FA", "A3C8EC", "EEF7FF", "46597E", "Sky"),
     "lilac":   ("E4D6FA", "C5AFEE", "F7F1FF", "5E4A7E", "Lilac"),
+    "peony":   ("F7B8CD", "E68AAA", "FFE4EE", "7A3A58", "Peony"),
+    "lily":    ("FFF7F0", "F0D9CF", "FFFFFF", "7A5A62", "Lily"),
 }
 
 SPECIES_ACCENTS = {
@@ -68,6 +70,12 @@ FIXED = {
     "u": "DCCDB9", "K": "9DB4F0", "k": "C9D6FB", "P": "FFFFFF",
     "D": "C49372", "d": "8E6449", "N": "F4B5C8", "n": "E08FA8",
     "V": "FFFFFF", "F": "6E5A78",
+    # Peony (brand flower #1): soft blush outer petals -> deep rose heart
+    "I": "FCD7E3", "J": "F4A3BE", "j": "DE6E96", "q": "A8456E",
+    # Lily (brand flower #2): cream petals, blush throat, coral freckles, golden stamens
+    "l": "FFF8F2", "m": "F6D3D6", "o": "E98579", "e": "F2B33D", "r": "B98890",
+    # Foliage
+    "g": "8DC58A", "h": "4F8E5E",
 }
 
 SPECIES = [
@@ -367,6 +375,16 @@ def compose(sid, pose):
 
     if pose == "idle":
         expr = "open"
+        # a little peony held in front — PocketBoo's signature flower
+        fx = b.right_x - 4 if sid != "pip" else b.left_x + 1
+        over.update(from_art(fx, b.bottom_y - 5 + dy, [
+            ".qqq.",
+            "qIJIq",
+            "qJjJq",
+            ".qJq.",
+            "..h..",
+            ".gh..",
+        ]))
     elif pose == "awake":
         expr = "happy"
         # waving arm on the right, raised
@@ -402,7 +420,7 @@ def compose(sid, pose):
             elif y <= 25:
                 over[(x, y)] = "k"
             elif (x + 2 * y) % 5 == 0 and y > 26:
-                over[(x, y)] = "k"
+                over[(x, y)] = "J"   # peony-print blanket
             else:
                 over[(x, y)] = "K"
         for x in range(2, 30):
@@ -627,6 +645,149 @@ DECORATIONS = {
 }
 
 
+# ----------------------------------------------------------------- flowers --
+# Peonies and lilies are PocketBoo's signature flowers. Generated from shapes
+# (like the creature bodies) so every size shares one consistent style.
+
+def rot_ellipse(cx, cy, a, b, theta, w, h):
+    pts = set()
+    ct, st = math.cos(theta), math.sin(theta)
+    for y in range(h):
+        for x in range(w):
+            dx, dy = x + 0.5 - cx, y + 0.5 - cy
+            u = dx * ct + dy * st
+            v = -dx * st + dy * ct
+            if (u / a) ** 2 + (v / b) ** 2 <= 1:
+                pts.add((x, y))
+    return pts
+
+
+def to_rows(px, w, h):
+    return ["".join(px.get((x, y), ".") for x in range(w)) for y in range(h)]
+
+
+def outline(px, region, ch):
+    for p in region:
+        if any(n not in region for n in neighbors4(p)):
+            px[p] = ch
+
+
+def make_peony(r, leaves=True):
+    """Round, ruffled bloom: scalloped rim, layered rings deepening to the heart."""
+    w = int(r * 2 + 3)
+    h = int(r * 2 + (4 if leaves else 3))
+    cx, cy = w / 2, r + 1.5
+    px = {}
+    if leaves:
+        lf = rot_ellipse(cx - r * 0.75, cy + r * 0.85, r * 0.6, r * 0.28, 0.5, w, h) | \
+             rot_ellipse(cx + r * 0.75, cy + r * 0.85, r * 0.6, r * 0.28, -0.5, w, h)
+        for p in lf:
+            px[p] = "g"
+        outline(px, lf, "h")
+    bloom = ellipse(cx, cy, r * 0.82, r * 0.78)
+    n = 8
+    for k in range(n):
+        ang = 2 * math.pi * k / n
+        bloom |= ellipse(cx + math.cos(ang) * r * 0.68, cy + math.sin(ang) * r * 0.62, r * 0.36, r * 0.34)
+    bloom = {p for p in bloom if p[0] < w and p[1] < h}
+    for (x, y) in bloom:
+        d = math.hypot((x + 0.5 - cx) / r, (y + 0.5 - cy) / r)
+        px[(x, y)] = "I" if d > 0.62 else ("J" if d > 0.3 else "j")
+    # petal creases: little arcs of deeper pink
+    for k in range(5):
+        ang = 2 * math.pi * k / 5 + 0.3
+        for t in (0.42, 0.55):
+            p = (int(cx + math.cos(ang) * r * t), int(cy + math.sin(ang) * r * t))
+            if p in bloom:
+                px[p] = "j" if t < 0.5 else "J"
+    outline(px, bloom, "q")
+    return to_rows(px, w, h)
+
+
+LILY_LARGE = [
+    ".......r.......",
+    "......rlr......",
+    ".....rlllr.....",
+    ".rr..rlolr..rr.",
+    "rllr.rlmlr.rllr",
+    "rlolrrlmlrrlolr",
+    ".rllmlrmrlmllr.",
+    "..rrmmeoemmrr..",
+    ".rllmlrmrlmllr.",
+    "rlolrrlmlrrlolr",
+    "rllr.rlmlr.rllr",
+    ".rr..rlolr..rr.",
+    ".....rlllr.....",
+    "......rlr......",
+    ".......r.......",
+]
+
+LILY_SMALL = [
+    "....r....",
+    "...rlr...",
+    "rr.rmr.rr",
+    "rlrrmrrlr",
+    ".rmmemmr.",
+    "rlrrmrrlr",
+    "rr.rmr.rr",
+    "...rlr...",
+    "....r....",
+]
+
+
+def make_lily(size="large", stem=False):
+    """Star lily, hand-drawn: cream petals, blush midribs, coral freckles, golden stamens."""
+    rows = list(LILY_LARGE if size == "large" else LILY_SMALL)
+    if stem:
+        w = len(rows[0]); c = w // 2
+        rows += ["." * c + "h" + "." * (w - c - 1),
+                 "." * c + "hg" + "." * (w - c - 2),
+                 "." * (c - 1) + "ghgg" + "." * (w - c - 3),
+                 "." * c + "h" + "." * (w - c - 1)]
+    return rows
+
+
+def make_bouquet():
+    """Peony + lilies in a little vase — for the Together room."""
+    w, h = 21, 24
+    px = {}
+    def stamp(rows, ox, oy):
+        for y, row in enumerate(rows):
+            for x, c in enumerate(row):
+                if c != "." and 0 <= ox + x < w and 0 <= oy + y < h:
+                    px[(ox + x, oy + y)] = c
+    # stems
+    for y in range(8, 16):
+        px[(6, y)] = "h"; px[(14, y)] = "h"; px[(10, y + 1)] = "h"
+    stamp(make_lily("small"), 1, 3)
+    stamp(make_lily("small"), 11, 1)
+    stamp(make_peony(4.6, leaves=False), 4, 5)
+    vase = from_art(5, 15, [
+        "..XXXXXXX..",
+        "..XIIIIIX..",
+        ".XIJJJJJIX.",
+        "XIJJWJJJJIX",
+        "XIJJJJJJJIX",
+        "XIJJJJJJjIX",
+        ".XIjjjjjIX.",
+        "..XXXXXXX..",
+        "...........",
+    ])
+    px.update(vase)
+    return to_rows(px, w, h)
+
+
+DECORATIONS.update({
+    "peony": make_peony(6.0),
+    "peony_small": make_peony(3.6),
+    "peony_bloom": make_peony(5.0, leaves=False),
+    "lily": make_lily("large"),
+    "lily_small": make_lily("small"),
+    "lily_stem": make_lily("small", stem=True),
+    "bouquet": make_bouquet(),
+})
+
+
 # ---------------------------------------------------------------- outputs --
 
 def hex_rgba(h, a=255):
@@ -656,6 +817,19 @@ def render_png(rows, pal, scale):
             for j in range(scale):
                 for i in range(scale):
                     px[x * scale + i, y * scale + j] = col
+    return img
+
+
+def render_png_rows(rows, pal, scale):
+    w = max(len(r) for r in rows)
+    img = Image.new("RGBA", (w * scale, len(rows) * scale), (0, 0, 0, 0))
+    px = img.load()
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c != ".":
+                for j in range(scale):
+                    for i in range(scale):
+                        px[x * scale + i, y * scale + j] = pal[c]
     return img
 
 
@@ -736,6 +910,12 @@ def write_pngs(frames):
             sheet.alpha_composite(tile, (pad + c * cell, pad + r * cell))
     sheet.save(os.path.join(ROOT, "Art", "preview_sheet.png"))
 
+    fdir = os.path.join(ROOT, "Art", "Flowers")
+    os.makedirs(fdir, exist_ok=True)
+    fpal = palette_for("sprout", "mint")
+    for name in ("peony", "peony_small", "peony_bloom", "lily", "lily_small", "lily_stem", "bouquet"):
+        render_png_rows(DECORATIONS[name], fpal, 8).save(os.path.join(fdir, f"{name}.png"))
+
     # color variant sheet (idle pose)
     vs = Image.new("RGBA", (len(VARIANTS) * cell + pad, rows_n * cell + pad), (255, 249, 252, 255))
     for r, (sid, *_ ) in enumerate(SPECIES):
@@ -773,6 +953,11 @@ def write_app_icon(frames):
                     for i in range(22):
                         hpx[x * 22 + i, y * 22 + j] = hp[c]
     img.alpha_composite(himg, (120, 110))
+    fpal = palette_for("sprout", "mint")
+    peony = render_png_rows(DECORATIONS["peony"], fpal, 22)
+    lily = render_png_rows(DECORATIONS["lily"], fpal, 20)
+    img.alpha_composite(peony, (24, size - peony.height - 20))
+    img.alpha_composite(lily, (size - lily.width - 30, size - lily.height - 60))
     icon_dir = os.path.join(ROOT, "PocketBoo", "Resources", "Assets.xcassets", "AppIcon.appiconset")
     os.makedirs(icon_dir, exist_ok=True)
     img.convert("RGB").save(os.path.join(icon_dir, "AppIcon-1024.png"))

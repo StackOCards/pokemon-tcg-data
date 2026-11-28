@@ -15,7 +15,7 @@ create table public.profiles (
   character_id text not null check (character_id in ('bun', 'bloop', 'mochi', 'boo', 'pip', 'sprout')),
   character_name text check (char_length(character_name) <= 24),
   character_color text not null default 'vanilla'
-    check (character_color in ('vanilla', 'rose', 'peach', 'butter', 'mint', 'sky', 'lilac')),
+    check (character_color in ('vanilla', 'rose', 'peach', 'butter', 'mint', 'sky', 'lilac', 'peony', 'lily')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

@@ -34,7 +34,7 @@ struct ColorSwatchPicker: View {
     @Binding var selection: CreatureColor
 
     var body: some View {
-        HStack(spacing: Spacing.sm) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Spacing.xs), count: 5), spacing: Spacing.xs) {
             ForEach(CreatureColor.allCases) { color in
                 Button {
                     selection = color
@@ -113,8 +113,7 @@ struct WidgetPreview: View {
                                animated: false, showsBackground: false, spriteFraction: 0.95)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             VStack(alignment: .leading, spacing: 4) {
-                Text(Brand.wordmark).font(Typography.micro)
-                    .foregroundStyle(StatusTheme.tint(for: presentation.themePose))
+                BrandMark(tint: StatusTheme.tint(for: presentation.themePose))
                 Spacer(minLength: 0)
                 Text(partnerName.uppercased()).font(Typography.eyebrow).tracking(1)
                     .foregroundStyle(StatusTheme.tint(for: presentation.themePose))

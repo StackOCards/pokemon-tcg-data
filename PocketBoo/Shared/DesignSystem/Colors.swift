@@ -40,6 +40,16 @@ enum PocketBooColors {
     static let cardBorder = Color(light: "F0E4EC", dark: "352E3B")
     static let divider = Color(light: "EFE5EC", dark: "342D3A")
 
+    // Signature flowers — peonies & lilies are core to PocketBoo's identity.
+    static let peony = Color(light: "F4A3BE", dark: "E98AAE")
+    static let peonyDeep = Color(light: "DE6E96", dark: "F29BBB")
+    static let peonyBlush = Color(light: "FCD7E3", dark: "4A2A38")
+    static let lily = Color(light: "FFF8F2", dark: "EFE4DC")
+    static let lilyFreckle = Color(hex: "E98579")
+    static let lilyGold = Color(hex: "F2B33D")
+    static let leaf = Color(light: "8DC58A", dark: "6FA86E")
+    static let leafDeep = Color(light: "4F8E5E", dark: "8DC58A")
+
     // Accents
     static let accent = Color(light: "E0628A", dark: "F08AAB")
     static let accentSoft = Color(light: "FCE4EC", dark: "4A2635")

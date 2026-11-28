@@ -53,7 +53,7 @@ struct HomeView: View {
             .pocketBooBackground()
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text(Brand.wordmark).font(Typography.brand).foregroundStyle(PocketBooColors.accent)
+                    BrandMark(tint: PocketBooColors.accent, font: Typography.brand, flowerSize: 18)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     if model.isRefreshing { ProgressView() }

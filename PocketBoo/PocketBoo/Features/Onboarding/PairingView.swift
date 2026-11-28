@@ -28,6 +28,11 @@ struct PairingContent: View {
     let initialCode: String?
     let onPaired: () -> Void
 
+    init(initialCode: String?, onPaired: @escaping () -> Void) {
+        self.initialCode = initialCode
+        self.onPaired = onPaired
+    }
+
     @Environment(AppModel.self) private var model
     @State private var mode: Mode = .invite
     @State private var code = ""

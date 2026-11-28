@@ -55,7 +55,7 @@ enum CreatureSpecies: String, Codable, CaseIterable, Identifiable, Sendable {
 /// Color variants — applied as a palette swap so every species keeps its
 /// exact silhouette and face.
 enum CreatureColor: String, Codable, CaseIterable, Identifiable, Sendable {
-    case vanilla, rose, peach, butter, mint, sky, lilac
+    case vanilla, rose, peach, butter, mint, sky, lilac, peony, lily
 
     var id: String { rawValue }
 

@@ -1,6 +1,8 @@
 # PocketBoo ♡
 
-A private, two-person iPhone app. Each partner picks a tiny pixel creature; that creature lives on the **other** person's home screen and naps, waves, gets the zoomies or takes it easy depending on its owner's WHOOP or Oura data.
+A private, two-person iPhone app. Each partner picks a tiny pixel creature; that creature lives on the **other** person's home screen and naps, waves, gets the zoomies or takes it easy depending on its owner's WHOOP or Oura data. Its world is a little garden of **peonies and lilies**, PocketBoo's signature flowers (see [docs/BRAND.md](docs/BRAND.md)).
+
+![Widget mockup](docs/mockups/widgets.png)
 
 ![All six creatures in every pose](Art/preview_sheet.png)
 
@@ -38,7 +40,8 @@ PocketBoo/
 ├── tools/
 │   ├── sprites/build_sprites.py   Generates ALL creature art (single source of truth)
 │   └── db/run_rls_tests.sh        Runs the RLS suite on a throwaway Postgres
-├── Art/                        Exported PNGs (Characters/<Species>/<id>_<pose>.png) + sheets
+├── Art/                        Exported PNGs (Characters/<Species>/<id>_<pose>.png, Flowers/) + sheets
+├── docs/BRAND.md               Visual identity: peonies & lilies, palette, rules
 └── docs/WEARABLES.md           WHOOP/Oura setup, scopes, limitations, scheduling
 ```
 
