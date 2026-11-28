@@ -73,6 +73,17 @@ struct StatusPresentation: Equatable {
         self.sourceName = sourceName
     }
 
+    /// Short line for the small widget.
+    var shortHeadline: String {
+        switch availability {
+        case .live: return status.shortHeadline
+        case .stale: return status == .unknown ? "Off the radar" : "Was \(status.label.lowercased())"
+        case .unavailable: return "Off the radar"
+        case .paused: return "Sharing paused"
+        case .noPartner: return "No Boo yet"
+        }
+    }
+
     /// The scene palette to use. Stale data gets the neutral palette so it
     /// never looks "live".
     var themePose: CreaturePose {

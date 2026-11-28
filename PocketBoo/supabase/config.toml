@@ -1,0 +1,25 @@
+# Supabase CLI config (only the bits PocketBoo cares about).
+# `supabase init` will merge in defaults if you need a full local stack.
+project_id = "pocketboo"
+
+[api]
+schemas = ["public"]
+
+[auth]
+# For weekend testing you may want to turn off email confirmation in the
+# dashboard (Authentication → Providers → Email) so sign-up returns a session.
+site_url = "pocketboo://"
+
+[functions.wearable-oauth-start]
+verify_jwt = true
+
+# Called by WHOOP/Oura redirects — no Supabase JWT. Protected by single-use state.
+[functions.wearable-oauth-callback]
+verify_jwt = false
+
+# Accepts either a user JWT or the CRON_SECRET header; checks both itself.
+[functions.wearable-sync]
+verify_jwt = false
+
+[functions.wearable-disconnect]
+verify_jwt = true

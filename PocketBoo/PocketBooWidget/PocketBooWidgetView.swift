@@ -39,10 +39,10 @@ private struct SmallPartnerWidget: View {
             CharacterSceneView(identity: entry.creature, pose: presentation.pose, themePose: presentation.themePose,
                                animated: false, showsDecorations: true, showsBackground: false, spriteFraction: 0.92)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-            Text(presentation.headline)
-                .font(Typography.caption.weight(.bold))
+            Text(presentation.shortHeadline)
+                .font(Typography.headline)
                 .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .minimumScaleFactor(0.8)
             UpdatedLabel(presentation: presentation)
                 .font(Typography.micro)
                 .foregroundStyle(PocketBooColors.textSecondary)

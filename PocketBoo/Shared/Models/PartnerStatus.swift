@@ -72,6 +72,18 @@ enum PartnerStatus: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// Compact headline for the small widget, where every character counts.
+    var shortHeadline: String {
+        switch self {
+        case .sleeping: return "Sleeping"
+        case .awake: return "Awake!"
+        case .exercising: return "Zoomies!"
+        case .stressed: return "Needs a hug?"
+        case .recovering: return "Taking it easy"
+        case .unknown: return "Off the radar"
+        }
+    }
+
     /// Past tense headline for stale data — never present stale data as current.
     func staleHeadline(name: String? = nil) -> String {
         let who = name ?? "Your Boo"
